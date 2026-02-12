@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rooms - Grand Palace Hotel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .hotel-gradient { background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%); }
+        .gold-text { color: #fbbf24; }
+        h1, h2 { font-family: 'Playfair Display', serif; }
+        .glass { background: rgba(255, 255, 255, 0.98); backdrop-filter: blur(15px); }
+        .room-card { transition: all 0.4s ease; }
+        .room-card:hover { transform: translateY(-12px) scale(1.02); box-shadow: 0 30px 60px rgba(0,0,0,0.25); }
+    </style>
+</head>
+<body class="min-h-screen">
+    <div id="app">
+        <!-- Navigation (same as dashboard) -->
+        <nav class="hotel-gradient text-white p-4 shadow-2xl sticky top-0 z-50">
+            <div class="max-w-7xl mx-auto flex justify-between items-center">
+                <a href="dashboard.html" class="flex items-center space-x-4">
+                    <span class="text-3xl">🏨</span>
+                    <span class="font-bold text-2xl tracking-tight">GRAND <span class="gold-text">PALACE</span></span>
+                </a>
+                <div class="hidden md:flex space-x-8 text-sm font-semibold uppercase tracking-wider">
+                    <a href="dashboard.html" class="hover:text-yellow-300 transition">Dashboard</a>
+                    <a href="rooms.html" class="text-yellow-300 border-b-2 border-yellow-300">Rooms</a>
+                    <a href="booking.html" class="hover:text-yellow-300 transition">Book Now</a>
+                </div>
+                <a href="index.html" class="bg-white text-blue-900 px-6 py-2 rounded-full font-bold hover:bg-yellow-300 transition">LOGOUT</a>
+            </div>
+        </nav>
+
+        <!-- Rooms Catalog -->
+        <div class="max-w-7xl mx-auto p-12">
+            <div class="text-center mb-16">
+                <h1 class="text-6xl font-bold mb-6 text-white drop-shadow-2xl">Our Luxury Rooms</h1>
+                <p class="text-2xl text-white/90 max-w-2xl mx-auto">Choose from our premium collection of elegantly designed accommodations</p>
+            </div>
+
+            <!-- Filters -->
+            <div class="glass p-6 rounded-2xl mb-12 flex flex-wrap gap-4 justify-center">
+                <button @click="filterRooms('all')" :class="activeFilter === 'all' ? 'bg-blue-600 text-white' : 'bg-white'" 
+                        class="px-6 py-3 rounded-xl font-semibold transition-all shadow-lg">All Rooms</button>
+                <button @click="filterRooms('single')" :class="activeFilter === 'single' ? 'bg-blue-600 text-white' : 'bg-white'" 
+                        class="px-6 py-3 rounded-xl font-semibold transition-all shadow-lg">Single</button>
+                <button @click="filterRooms('double')" :class="activeFilter === 'double' ? 'bg-blue-600 text-white' : 'bg-white'" 
+                        class="px-6 py-3 rounded-xl font-semibold transition-all shadow-lg">Double</button>
+                <button @click="filterRooms('suite')" :class="activeFilter === 'suite' ? 'bg-blue-600 text-white' : 'bg-white'" 
+                        class="px-6 py-3 rounded-xl font-semibold transition-all shadow-lg">Suites</button>
+            </div>
+
+            <!-- Rooms Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div v-for="room in filteredRooms" :key="room.id" class="room-card glass rounded-3xl p-8 shadow-2xl cursor-pointer group"
+                     @click="bookRoom(room)">
+                    <div class="text-6xl mb-6 text-center group-hover:scale-110 transition-transform">{{ room.icon }}</div>
+                    <h3 class="font-bold text-3xl mb-4 text-gray-800 text-center group-hover:text-blue-600 transition-all">{{ room.name }}</h3>
+                    <div class="space-y-3 mb-6">
+                        <div class="flex justify-between text-lg">
+                            <span>🛏️ Beds:</span>
+                            <span class="font-semibold">{{ room.beds }}</span>
+                        </div>
+                        <div class="flex justify-between text-lg">
+                            <span>📏 Size:</span>
+                            <span class="font-semibold">{{ room.size }}</span>
+                        </div>
+                        <div class="flex justify-between text-lg">
+                            <span>🛀 Bathroom:</span>
+                            <span class="font-semibold">{{ room.bathroom }}</span>
+                        </div>
+                    </div>
+                    <div class="border-t-2 pt-6">
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-4xl font-bold text-blue-600">₹{{ room.price }}</span>
+                            <span class="text-sm text-gray-500 bg-blue-100 px-3 py-1 rounded-full">per night</span>
+                        </div>
+                        <button class="w-full bg-gradient-to-r from-blue-600 to-blue-700 text-white py-4 rounded-2xl font-bold text-lg hover:from-blue-700 hover:to-blue-800 transition-all shadow-xl transform hover:scale-105">
+                            Book This Room
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    const { createApp } = Vue;
+    createApp({
+        data() {
+            return {
+                rooms: [
+                    { id: 1, name: 'Deluxe Single', price: 2500, beds: '1 Queen', size: '280 sq.ft', bathroom: 'Shower', icon: '🛏️', type: 'single' },
+                    { id: 2, name: 'Executive Double', price: 4500, beds: '2 Queen', size: '380 sq.ft', bathroom: 'Bathtub', icon: '🛋️', type: 'double' },
+                    { id: 3, name: 'Luxury Suite', price: 8500, beds: '1 King + Sofa', size: '650 sq.ft', bathroom: 'Jacuzzi', icon: '💎', type: 'suite' },
+                    { id: 4, name: 'Presidential Suite', price: 15000, beds: '2 King', size: '1200 sq.ft', bathroom: 'Spa Bath', icon: '👑', type: 'suite' },
+                    { id: 5, name: 'Family Room', price: 6000, beds: '2 Queen + Bunk', size: '450 sq.ft', bathroom: 'Bathtub', icon: '👨‍👩‍👧‍👦', type: 'double' },
+                    { id: 6, name: 'Business Suite', price: 7500, beds: '1 King + Desk', size: '520 sq.ft', bathroom: 'Shower', icon: '💼', type: 'suite' }
+                ],
+                activeFilter: 'all'
+            }
+        },
+        computed: {
+            filteredRooms() {
+                return this.activeFilter === 'all' ? this.rooms : this.rooms.filter(room => room.type === this.activeFilter);
+            }
+        },
+        methods: {
+            filterRooms(type) {
+                this.activeFilter = type;
+            },
+            bookRoom(room) {
+                localStorage.setItem('selectedRoom', JSON.stringify(room));
+                window.location.href = 'booking.html';
+            }
+        }
+    }).mount('#app');
+    </script>
+</body>
+</html>

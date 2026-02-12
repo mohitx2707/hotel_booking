@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grand Palace Hotel - Home</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .hotel-gradient { background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%); }
+        .gold-text { color: #fbbf24; }
+        h1, h2 { font-family: 'Playfair Display', serif; }
+        .glass { background: rgba(255, 255, 255, 0.98); backdrop-filter: blur(15px); }
+        .hero-card { transition: all 0.4s ease; }
+        .hero-card:hover { transform: translateY(-12px) scale(1.03); box-shadow: 0 40px 80px rgba(0,0,0,0.3); }
+    </style>
+</head>
+<body class="min-h-screen">
+    <div id="app" class="min-h-screen">
+        <!-- Landing Page - FULLY CONNECTED -->
+        <div v-if="currentPage === 'landing'" class="h-screen flex flex-col items-center justify-center text-white relative overflow-hidden">
+            <!-- Background Pattern -->
+            <div class="absolute inset-0 opacity-20">
+                <div class="absolute top-1/4 left-1/4 w-72 h-72 bg-white rounded-full mix-blend-multiply filter blur-xl animate-blob"></div>
+                <div class="absolute top-1/2 right-1/4 w-72 h-72 bg-yellow-300 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-2000"></div>
+                <div class="absolute bottom-1/4 left-1/2 w-72 h-72 bg-blue-200 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-4000"></div>
+            </div>
+
+            <div class="relative z-10 text-center space-y-8 max-w-5xl mx-auto px-6">
+                <h1 class="text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight bg-gradient-to-r from-white via-white/90 to-white/70 bg-clip-text text-transparent drop-shadow-2xl">
+                    GRAND PALACE
+                </h1>
+                <div class="gold-text text-2xl md:text-4xl font-light tracking-wider drop-shadow-xl">
+                    Luxury Redefined • Excellence Delivered
+                </div>
+                <p class="text-xl md:text-2xl opacity-90 leading-relaxed max-w-2xl mx-auto">
+                    5-Star hospitality with world-class amenities. Book your unforgettable stay today.
+                </p>
+
+                <!-- CONNECTED Action Buttons -->
+                <div class="flex flex-col sm:flex-row gap-6 justify-center items-center mt-16">
+                    <button @click="goToLogin" 
+                            class="hero-card bg-white text-gray-900 px-16 py-7 rounded-3xl text-2xl font-bold shadow-2xl border-4 border-white/30 hover:bg-gray-50 hover:shadow-3xl transition-all duration-500 hover:-translate-y-2">
+                        👋 Guest Login
+                    </button>
+                    <button @click="goToRegister" 
+                            class="hero-card bg-gradient-to-br from-yellow-400 to-yellow-500 text-gray-900 px-16 py-7 rounded-3xl text-2xl font-bold shadow-2xl hover:from-yellow-500 hover:to-yellow-600 transition-all duration-500 hover:-translate-y-2">
+                        ✨ New Guest
+                    </button>
+                </div>
+
+                <!-- Quick Access Cards - DIRECT LINKS -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-20 max-w-4xl mx-auto opacity-80">
+                    <a href="rooms.html" class="hero-card glass p-6 rounded-2xl text-center shadow-xl hover:shadow-2xl transition-all group">
+                        <div class="text-4xl mb-3 group-hover:scale-110 transition-transform">🛏️</div>
+                        <p class="font-bold text-lg group-hover:text-blue-600 transition-colors">View Rooms</p>
+                    </a>
+                    <a href="services.html" class="hero-card glass p-6 rounded-2xl text-center shadow-xl hover:shadow-2xl transition-all group">
+                        <div class="text-4xl mb-3 group-hover:scale-110 transition-transform">🍽️</div>
+                        <p class="font-bold text-lg group-hover:text-purple-600 transition-colors">Our Services</p>
+                    </a>
+                    <a href="booking.html" class="hero-card glass p-6 rounded-2xl text-center shadow-xl hover:shadow-2xl transition-all group">
+                        <div class="text-4xl mb-3 group-hover:scale-110 transition-transform">📅</div>
+                        <p class="font-bold text-lg group-hover:text-green-600 transition-colors">Book Now</p>
+                    </a>
+                    <a href="dashboard.html" class="hero-card glass p-6 rounded-2xl text-center shadow-xl hover:shadow-2xl transition-all group">
+                        <div class="text-4xl mb-3 group-hover:scale-110 transition-transform">📊</div>
+                        <p class="font-bold text-lg group-hover:text-indigo-600 transition-colors">Dashboard</p>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Login Page -->
+        <div v-if="currentPage === 'login'" class="max-w-lg mx-auto mt-32 mb-20 p-12 glass rounded-4xl shadow-3xl border border-blue-200/50">
+            <div class="text-center mb-12">
+                <h2 class="text-5xl font-bold text-gray-800 mb-4">Welcome Back</h2>
+                <p class="text-xl text-gray-600">Sign in to manage your bookings and preferences</p>
+            </div>
+            
+            <form @submit.prevent="handleLogin" class="space-y-8">
+                <div>
+                    <label class="block text-lg font-semibold text-gray-700 mb-4">Email Address</label>
+                    <input v-model="loginForm.email" type="email" required
+                           class="w-full p-6 border-2 border-gray-300 rounded-3xl focus:ring-4 focus:ring-blue-400 focus:border-transparent transition-all text-lg bg-white/80"
+                           placeholder="your.email@example.com">
+                </div>
+                <div>
+                    <label class="block text-lg font-semibold text-gray-700 mb-4">Password</label>
+                    <input v-model="loginForm.password" type="password" required
+                           class="w-full p-6 border-2 border-gray-300 rounded-3xl focus:ring-4 focus:ring-blue-400 focus:border-transparent transition-all text-lg bg-white/80"
+                           placeholder="Enter your password">
+                </div>
+                <button type="submit" 
+                        class="w-full hotel-gradient text-white py-7 rounded-3xl font-bold text-2xl shadow-2xl hover:opacity-90 transition-all transform hover:scale-105">
+                    🚀 Access Dashboard
+                </button>
+            </form>
+            
+            <div class="text-center mt-10 pt-8 border-t-2 border-gray-200">
+                <p class="text-lg text-gray-700 mb-4">New to Grand Palace?</p>
+                <button @click="currentPage = 'register'" 
+                        class="bg-yellow-500 text-gray-900 px-12 py-4 rounded-3xl font-bold text-xl hover:bg-yellow-400 transition-all shadow-xl transform hover:scale-105">
+                    Create Account
+                </button>
+            </div>
+        </div>
+
+        <!-- Register Page -->
+        <div v-if="currentPage === 'register'" class="max-w-2xl mx-auto mt-24 mb-20 p-12 glass rounded-4xl shadow-3xl border border-green-200/50">
+            <div class="text-center mb-16">
+                <h2 class="text-5xl font-bold text-gray-800 mb-4">Join Grand Palace</h2>
+                <p class="text-xl text-gray-600">Create your account to unlock exclusive member benefits</p>
+            </div>
+            
+            <form @submit.prevent="handleRegister" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div>
+                    <label class="block text-lg font-semibold text-gray-700 mb-4">Full Name *</label>
+                    <input v-model="registerForm.name" type="text" required
+                           class="w-full p-6 border-2 border-gray-300 rounded-3xl focus:ring-4 focus:ring-green-400 focus:border-transparent transition-all text-lg bg-white/80">
+                </div>
+                <div>
+                    <label class="block text-lg font-semibold text-gray-700 mb-4">Email *</label>
+                    <input v-model="registerForm.email" type="email" required
+                           class="w-full p-6 border-2 border-gray-300 rounded-3xl focus:ring-4 focus:ring-green-400 focus:border-transparent transition-all text-lg bg-white/80">
+                </div>
+                <div>
+                    <label class="block text-lg font-semibold text-gray-700 mb-4">Phone *</label>
+                    <input v-model="registerForm.phone" type="tel" required
+                           class="w-full p-6 border-2 border-gray-300 rounded-3xl focus:ring-4 focus:ring-green-400 focus:border-transparent transition-all text-lg bg-white/80">
+                </div>
+                <div>
+                    <label class="block text-lg font-semibold text-gray-700 mb-4">Password *</label>
+                    <input v-model="registerForm.password" type="password" required minlength="6"
+                           class="w-full p-6 border-2 border-gray-300 rounded-3xl focus:ring-4 focus:ring-green-400 focus:border-transparent transition-all text-lg bg-white/80">
+                </div>
+                <button type="submit" 
+                        class="md:col-span-2 hotel-gradient text-white py-7 rounded-3xl font-bold text-2xl shadow-2xl hover:opacity-90 transition-all transform hover:scale-105">
+                    🎉 Create Account & Continue
+                </button>
+            </form>
+            
+            <div class="text-center mt-12 pt-10 border-t-2 border-gray-200">
+                <p class="text-lg text-gray-700">Already registered?</p>
+                <button @click="currentPage = 'login'" 
+                        class="bg-blue-600 text-white px-12 py-4 rounded-3xl font-bold text-xl hover:bg-blue-700 mt-4 transition-all shadow-xl transform hover:scale-105">
+                    Sign In Instead
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    const { createApp } = Vue;
+    createApp({
+        data() {
+            return {
+                currentPage: 'landing',
+                loginForm: { email: '', password: '' },
+                registerForm: { name: '', email: '', phone: '', password: '' }
+            }
+        },
+        methods: {
+            // FULL NAVIGATION CONNECTIONS
+            goToLogin() {
+                this.currentPage = 'login';
+            },
+            goToRegister() {
+                this.currentPage = 'register';
+            },
+            
+            handleLogin() {
+                if (!this.loginForm.email || !this.loginForm.password) {
+                    alert('Please enter email and password');
+                    return;
+                }
+                
+                // Create user session
+                const user = { 
+                    name: this.loginForm.email.split('@')[0].replace('.', ' ').replace(/^\w/, c => c.toUpperCase()), 
+                    email: this.loginForm.email 
+                };
+                localStorage.setItem('hotel_user', JSON.stringify(user));
+                
+                // REDIRECT TO DASHBOARD
+                window.location.href = 'dashboard.html';
+            },
+            
+            handleRegister() {
+                if (!this.registerForm.name || !this.registerForm.email || !this.registerForm.phone || !this.registerForm.password) {
+                    alert('Please fill all required fields');
+                    return;
+                }
+                
+                // Create user session
+                const user = { 
+                    name: this.registerForm.name.trim(), 
+                    email: this.registerForm.email,
+                    phone: this.registerForm.phone
+                };
+                localStorage.setItem('hotel_user', JSON.stringify(user));
+                
+                alert('🎉 Registration successful! Welcome to Grand Palace!');
+                
+                // AUTO LOGIN & REDIRECT TO DASHBOARD
+                window.location.href = 'dashboard.html';
+            }
+        }
+    }).mount('#app');
+    </script>
+
+    <style>
+        @keyframes blob {
+            0% { transform: translate(0px, 0px) scale(1); }
+            33% { transform: translate(30px, -50px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+            100% { transform: translate(0px, 0px) scale(1); }
+        }
+        .animate-blob {
+            animation: blob 7s infinite;
+        }
+        .animation-delay-2000 { animation-delay: 2s; }
+        .animation-delay-4000 { animation-delay: 4s; }
+    </style>
+</body>
+</html>
